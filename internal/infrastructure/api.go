@@ -2,6 +2,7 @@ package infrastructure
 
 import (
 	"bookmark-management/internal/api"
+
 	"github.com/thaiduong1705/common_pkgs/logger"
 )
 
@@ -32,7 +33,12 @@ func CreateApiEngine() (api.Engine, error) {
 		return nil, err
 	}
 
+	producer, err := CreateRabbitMQProducer()
+	if err != nil {
+		return nil, err
+	}
+
 	logger.SetLogLevel(cfg.LogLevel)
 
-	return api.NewEngine(cfg, rdb, gormDB, jwtVal), nil
+	return api.NewEngine(cfg, rdb, gormDB, jwtVal, producer), nil
 }

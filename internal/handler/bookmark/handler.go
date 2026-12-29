@@ -12,6 +12,7 @@ type Handler interface {
 	GetBookmarks(c *gin.Context)
 	UpdateBookmark(c *gin.Context)
 	DeleteBookmark(c *gin.Context)
+	ImportBookmark(c *gin.Context)
 }
 
 type handler struct {

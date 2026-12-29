@@ -3,8 +3,9 @@ package bookmark
 import (
 	"bookmark-management/internal/domain"
 	bookmarkRepository "bookmark-management/internal/repository/bookmark"
-	"github.com/thaiduong1705/common_pkgs/utils"
 	"context"
+
+	"github.com/thaiduong1705/common_pkgs/utils"
 )
 
 // Service contains the bookmark business logic.
@@ -14,6 +15,7 @@ type Service interface {
 	GetBookmarks(ctx context.Context, userID string, filter domain.BookmarkFilter) ([]*domain.Bookmark, int, error)
 	UpdateBookmark(ctx context.Context, b *domain.Bookmark) error
 	DeleteBookmark(ctx context.Context, id, userID string) error
+	ImportBookmark(ctx context.Context, bs []*domain.ImportBookmark) error
 }
 
 type service struct {

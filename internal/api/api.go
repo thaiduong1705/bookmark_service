@@ -14,9 +14,11 @@ import (
 	bookmarkservice "bookmark-management/internal/service/bookmark"
 	healthcheckservice "bookmark-management/internal/service/healthcheck"
 	urlshortenservice "bookmark-management/internal/service/url"
+	"bookmark-management/pkg/rabbitmq"
+	"net/http"
+
 	"github.com/thaiduong1705/common_pkgs/jwt"
 	"github.com/thaiduong1705/common_pkgs/utils"
-	"net/http"
 
 	"github.com/gin-gonic/gin"
 	"github.com/redis/go-redis/v9"
@@ -34,24 +36,26 @@ type Engine interface {
 }
 
 type engine struct {
-	app  *gin.Engine
-	cfg  *Config
-	rdb  *redis.Client
-	db   *gorm.DB
-	jwtV jwt.Validator
+	app      *gin.Engine
+	cfg      *Config
+	rdb      *redis.Client
+	db       *gorm.DB
+	jwtV     jwt.Validator
+	producer *rabbitmq.Producer
 }
 
 // NewEngine builds the Engine and registers all routes.
-func NewEngine(cfg *Config, rdb *redis.Client, db *gorm.DB, jwtV jwt.Validator) Engine {
+func NewEngine(cfg *Config, rdb *redis.Client, db *gorm.DB, jwtV jwt.Validator, producer *rabbitmq.Producer) Engine {
 	app := gin.Default()
 	app.ContextWithFallback = true
 
 	e := &engine{
-		app:  app,
-		cfg:  cfg,
-		rdb:  rdb,
-		db:   db,
-		jwtV: jwtV,
+		app:      app,
+		cfg:      cfg,
+		rdb:      rdb,
+		db:       db,
+		jwtV:     jwtV,
+		producer: producer,
 	}
 	e.initRoutes()
 
@@ -107,5 +111,6 @@ func (e *engine) initRoutes() {
 		privateV1.GET("/bookmarks", bookmarkHandler.GetBookmarks)
 		privateV1.PUT("/bookmarks/:id", bookmarkHandler.UpdateBookmark)
 		privateV1.DELETE("/bookmarks/:id", bookmarkHandler.DeleteBookmark)
+		privateV1.POST("/bookmarks/import", bookmarkHandler.ImportBookmark)
 	}
 }

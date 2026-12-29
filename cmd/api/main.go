@@ -13,7 +13,6 @@ import (
 // @name                        Authorization
 // @description                 Enter "Bearer <access token>", using an access token issued by user_service.
 func main() {
-
 	engine, err := infrastructure.CreateApiEngine()
 	if err != nil {
 		panic(err)

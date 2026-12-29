@@ -24,3 +24,9 @@ const (
 	BookmarkSortCode      = "code"
 	BookmarkSortURL       = "url"
 )
+
+// ImportBookmark is one row of a bookmark CSV import file.
+type ImportBookmark struct {
+	URL         string `csv:"url" json:"url" binding:"required,http_url"`
+	Description string `csv:"description" json:"description"`
+}
