@@ -95,6 +95,13 @@ func (bc *bookmarkCache) DeleteBookmark(ctx context.Context, id, userID string) 
 	return nil
 }
 
+func (bc *bookmarkCache) ImportBookmark(ctx context.Context, bs []*domain.ImportBookmark, userID string) error {
+	if err := bc.svc.ImportBookmark(ctx, bs, userID); err != nil {
+		return err
+	}
+	return nil
+}
+
 func (bc *bookmarkCache) invalidate(ctx context.Context, userID string) {
 	if err := bc.c.DeleteCache(ctx, fmt.Sprintf(bookmarksCacheGroupFormat, userID), ""); err != nil {
 		log.Error().Err(err).Msg("Failed to delete cache")

@@ -74,3 +74,12 @@ packages:
         config:
           structname: RateLimitRepository
           filename: ratelimit.go
+  bookmark-management/internal/repository/queue:
+    config:
+      dir: internal/repository/mocks
+      pkgname: repo_mocks
+    interfaces:
+      Repository:
+        config:
+          structname: QueueRepository
+          filename: queue.go

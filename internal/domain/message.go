@@ -1,6 +1,6 @@
 package domain
 
 type ImportMessage struct {
-	Uid       string
-	Bookmarks []*ImportBookmark
+	Uid       string            `json:"uid"`
+	Bookmarks []*ImportBookmark `json:"bookmarks"`
 }

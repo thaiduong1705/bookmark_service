@@ -59,7 +59,7 @@ func TestService_GetBookmarks(t *testing.T) {
 		t.Run(tc.name, func(t *testing.T) {
 			t.Parallel()
 			mockRepo := tc.setupMockRepo(t, t.Context())
-			svc := NewService(mockRepo, utils_mocks.NewStringGenerator(t))
+			svc := NewService(mockRepo, utils_mocks.NewStringGenerator(t), nil)
 
 			got, count, err := svc.GetBookmarks(t.Context(), "u1", filter)
 			if tc.expectedErr != nil {

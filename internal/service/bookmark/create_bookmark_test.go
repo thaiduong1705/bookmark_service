@@ -75,7 +75,7 @@ func TestService_CreateBookmark(t *testing.T) {
 			t.Parallel()
 			mockRepo := tc.setupMockRepo(t, t.Context())
 			mockStrGen := tc.setUpMockStrGen(t)
-			svc := NewService(mockRepo, mockStrGen)
+			svc := NewService(mockRepo, mockStrGen, nil)
 
 			got, err := svc.CreateBookmark(t.Context(), &domain.Bookmark{UserID: "u1", URL: "https://a.com"})
 			if tc.expectedErr != nil {

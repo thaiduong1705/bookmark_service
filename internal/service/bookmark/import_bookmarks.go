@@ -3,10 +3,28 @@ package bookmark
 import (
 	"bookmark-management/internal/domain"
 	"context"
+	"encoding/json"
+	"fmt"
 )
 
-func (s *service) ImportBookmark(ctx context.Context, bs []*domain.ImportBookmark) error {
+func (s *service) ImportBookmark(ctx context.Context, bs []*domain.ImportBookmark, userID string) error {
 	batches := SplitIntoBatches[*domain.ImportBookmark](bs, 10)
+	for _, batch := range batches {
+		message := domain.ImportMessage{
+			Uid:       userID,
+			Bookmarks: batch,
+		}
+		bytes, err := json.Marshal(message)
+		if err != nil {
+			return fmt.Errorf("json marshalling error: %w", err)
+		}
+
+		err = s.rabbitRepo.PushMessage(ctx, bytes, domain.QueueName)
+		if err != nil {
+			return fmt.Errorf("publishing error: %w", err)
+		}
+	}
+
 	return nil
 }
 

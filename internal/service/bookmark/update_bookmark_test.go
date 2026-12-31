@@ -53,7 +53,7 @@ func TestService_UpdateBookmark(t *testing.T) {
 		t.Run(tc.name, func(t *testing.T) {
 			t.Parallel()
 			mockRepo := tc.setupMockRepo(t, t.Context())
-			svc := NewService(mockRepo, utils_mocks.NewStringGenerator(t))
+			svc := NewService(mockRepo, utils_mocks.NewStringGenerator(t), nil)
 
 			err := svc.UpdateBookmark(t.Context(), input)
 			if tc.expectedErr != nil {

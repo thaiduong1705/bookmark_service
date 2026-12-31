@@ -9,6 +9,7 @@ import (
 	bookmarkrepo "bookmark-management/internal/repository/bookmark"
 	"bookmark-management/internal/repository/cache"
 	healthcheckrepo "bookmark-management/internal/repository/healthcheck"
+	"bookmark-management/internal/repository/queue"
 	"bookmark-management/internal/repository/ratelimit"
 	urlshortenrepo "bookmark-management/internal/repository/url"
 	bookmarkservice "bookmark-management/internal/service/bookmark"
@@ -81,13 +82,14 @@ func (e *engine) initRoutes() {
 	strGenUtil := utils.NewStringGenerator()
 
 	redisCacheRepo := cache.NewRedisCache(e.rdb)
+	rabbitRepo := queue.NewRabbitmqRepository(e.producer)
 
 	healthRepo := healthcheckrepo.NewRepository(e.rdb, e.db)
 	healthService := healthcheckservice.NewService(e.cfg.ServiceName, e.cfg.InstanceId, healthRepo)
 	healthHandler := healthcheckhandler.NewHandler(healthService)
 
 	bookmarkRepo := bookmarkrepo.NewRepository(e.db)
-	bookmarkService := bookmarkservice.NewService(bookmarkRepo, strGenUtil)
+	bookmarkService := bookmarkservice.NewService(bookmarkRepo, strGenUtil, rabbitRepo)
 	bookmarkServiceCache := bookmarkservice.NewBookmarkCache(bookmarkService, redisCacheRepo)
 	bookmarkHandler := bookmarkhandler.NewHandler(bookmarkServiceCache)
 

@@ -53,7 +53,7 @@ func TestService_GetBookmarkByCode(t *testing.T) {
 		t.Run(tc.name, func(t *testing.T) {
 			t.Parallel()
 			mockRepo := tc.setupMockRepo(t, t.Context())
-			svc := NewService(mockRepo, utils_mocks.NewStringGenerator(t))
+			svc := NewService(mockRepo, utils_mocks.NewStringGenerator(t), nil)
 
 			got, err := svc.GetBookmarkByCode(t.Context(), "b-1Z")
 			if tc.expectedErr != nil {

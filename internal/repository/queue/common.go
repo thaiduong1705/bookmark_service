@@ -5,5 +5,5 @@ import (
 )
 
 type Repository interface {
-	PushMessage(ctx context.Context, message []byte) error
+	PushMessage(ctx context.Context, message []byte, queueName string) error
 }

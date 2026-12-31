@@ -50,7 +50,7 @@ func TestService_DeleteBookmark(t *testing.T) {
 		t.Run(tc.name, func(t *testing.T) {
 			t.Parallel()
 			mockRepo := tc.setupMockRepo(t, t.Context())
-			svc := NewService(mockRepo, utils_mocks.NewStringGenerator(t))
+			svc := NewService(mockRepo, utils_mocks.NewStringGenerator(t), nil)
 
 			err := svc.DeleteBookmark(t.Context(), "b1", "u1")
 			if tc.expectedErr != nil {
